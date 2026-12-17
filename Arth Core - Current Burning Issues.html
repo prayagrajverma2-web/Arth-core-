@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arth Core | Current Burning Issues</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Poppins & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060c18',
+              900: '#0b1528',
+              800: '#13223d',
+              700: '#1e3358',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            display: ['Poppins', 'Noto Sans Devanagari', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle dot-grid / editorial texture for hero */
+    .hero-grid {
+      background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1528;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3358;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d97706;
+    }
+    /* Modal animation */
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: modalIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-400 selection:text-navy-950">
+
+  <!-- ===================== 1. STICKY NAVIGATION BAR ===================== -->
+  <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-navy-700/60 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Mark -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-md shadow-gold-500/20 group-hover:scale-105 transition-transform">
+            <span class="font-display font-extrabold text-navy-950 text-xl tracking-tight">AC</span>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-bold text-xl text-white tracking-wide">Arth <span class="text-gold-400">Core</span></span>
+            <span class="block text-[10px] font-semibold tracking-[0.2em] text-slate-300 uppercase">Current Burning Issues</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+          <a href="#home" class="hover:text-gold-400 transition-colors">Home</a>
+          <a href="#topics" class="hover:text-gold-400 transition-colors">Topics</a>
+          <a href="#analysis" class="hover:text-gold-400 transition-colors">Latest Analysis</a>
+          <a href="#about" class="hover:text-gold-400 transition-colors">About</a>
+          <a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Language Toggle + YouTube CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg border border-navy-700 bg-navy-800 hover:bg-navy-700 text-xs font-semibold text-gold-400 transition-colors flex items-center gap-1.5" title="Switch Language">
+            <i class="fa-solid fa-language text-sm"></i>
+            <span id="langLabel">EN / हिंदी</span>
+          </button>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-md shadow-red-600/20 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+            <i class="fa-brands fa-youtube text-base"></i>
+            <span>Subscribe on YouTube</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex md:hidden items-center gap-2">
+          <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg border border-navy-700 bg-navy-800 text-xs font-semibold text-gold-400">
+            <span id="langLabelMobile">हिंदी</span>
+          </button>
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="p-2.5 rounded-lg text-slate-200 hover:bg-navy-800 focus:outline-none">
+            <i class="fa-solid fa-bars text-xl" id="mobileMenuIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-t border-navy-700/60 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Home</a>
+      <a href="#topics" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Topics</a>
+      <a href="#analysis" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Latest Analysis</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">About</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Contact</a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="mt-3 w-full px-4 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold flex items-center justify-center gap-2">
+        <i class="fa-brands fa-youtube text-base"></i>
+        <span>Subscribe on YouTube</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================== 2. HERO SECTION ===================== -->
+  <section id="home" class="relative overflow-hidden bg-navy-950 text-white hero-grid">
+    <!-- Subtle World-Map SVG Motif Background -->
+    <svg class="absolute inset-0 w-full h-full object-cover opacity-[0.07] pointer-events-none" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M160 150 Q210 110 290 130 T380 180 T320 260 T210 240 Z" fill="#fbbf24"/>
+      <path d="M260 300 Q310 280 340 340 T310 470 T260 440 T240 360 Z" fill="#fbbf24"/>
+      <path d="M510 120 Q580 90 660 120 T710 190 T600 220 T500 180 Z" fill="#fbbf24"/>
+      <path d="M520 250 Q600 230 660 280 T630 430 T550 420 T500 320 Z" fill="#fbbf24"/>
+      <path d="M720 130 Q840 90 960 150 T1010 260 T860 310 T730 230 Z" fill="#fbbf24"/>
+      <path d="M900 370 Q970 350 1030 400 T990 480 T900 450 Z" fill="#fbbf24"/>
+      <!-- Latitude / Longitude curves -->
+      <ellipse cx="600" cy="300" rx="540" ry="220" stroke="#fbbf24" stroke-width="0.8" stroke-dasharray="6 6"/>
+      <ellipse cx="600" cy="300" rx="360" ry="220" stroke="#fbbf24" stroke-width="0.6" stroke-dasharray="4 8"/>
+      <line x1="60" y1="300" x2="1140" y2="300" stroke="#fbbf24" stroke-width="0.6" stroke-dasharray="4 6"/>
+      <!-- Glowing focal node (India / Asia region) -->
+      <circle cx="810" cy="245" r="5" fill="#fbbf24"/>
+      <circle cx="810" cy="245" r="14" stroke="#fbbf24" stroke-width="1.2" opacity="0.6"/>
+      <circle cx="810" cy="245" r="28" stroke="#fbbf24" stroke-width="0.8" opacity="0.3"/>
+    </svg>
+
+    <!-- Soft Gradient Glow -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+      <div class="max-w-3xl">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-gold-400/30 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+          <span data-i18n="heroBadge">Data-Driven Analysis • Bilingual Platform</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-white mb-6" data-i18n="heroTitle">
+          Understand the Story Behind <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">Every Headline</span>
+        </h1>
+
+        <!-- Subheading -->
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-9 max-w-2xl" data-i18n="heroSubtitle">
+          Clear, authentic, and research-backed breakdowns of <strong>Economics, Polity, Current Burning Issues & General Studies (GS)</strong>—built for curious minds and competitive exam aspirants.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#analysis" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-500 hover:to-gold-600 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/25 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5">
+            <span data-i18n="ctaExplore">Explore Latest Analysis</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5">
+            <i class="fa-brands fa-youtube text-red-500 text-lg"></i>
+            <span data-i18n="ctaYoutube">Visit YouTube Channel</span>
+          </a>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="mt-14 pt-8 border-t border-navy-800 grid grid-cols-2 sm:grid-cols-3 gap-6">
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-gold-400">100%</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat1">Data-Backed Research</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-white">4 Core</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat2">Exam-Relevant Pillars</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <p class="font-display font-bold text-2xl sm:text-3xl text-white">EN + हिंदी</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat3">Easy Bilingual Concepts</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. FEATURED TOPICS GRID ===================== -->
+  <section id="topics" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-gold-600 font-semibold text-xs tracking-widest uppercase">Core Pillars</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2" data-i18n="topicsTitle">Featured Topics</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="topicsDesc">Click any topic card below to instantly filter the latest videos and analysis articles.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1: Economics & Trade -->
+        <button onclick="filterFromTopic('Economics')" class="text-left group p-6 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-gold-400/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 group-hover:bg-gold-400 text-gold-600 group-hover:text-navy-950 flex items-center justify-center text-xl mb-5 transition-colors">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-white transition-colors" data-i18n="topicEcoTitle">Economics & Trade</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-300 mt-2 leading-relaxed transition-colors" data-i18n="topicEcoDesc">Union Budgets, inflation trends, RBI monetary policy, GDP data, and global trade shifts.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600 group-hover:text-gold-400 mt-5">
+            <span>View Analysis</span>
+            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </button>
+
+        <!-- Card 2: Polity & Governance -->
+        <button onclick="filterFromTopic('Polity')" class="text-left group p-6 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-gold-400/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 group-hover:bg-gold-400 text-navy-800 group-hover:text-navy-950 flex items-center justify-center text-xl mb-5 transition-colors">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-white transition-colors" data-i18n="topicPolTitle">Polity & Governance</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-300 mt-2 leading-relaxed transition-colors" data-i18n="topicPolDesc">Constitutional amendments, Supreme Court verdicts, Parliament bills, and public policy.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600 group-hover:text-gold-400 mt-5">
+            <span>View Analysis</span>
+            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </button>
+
+        <!-- Card 3: Current Burning Issues -->
+        <button onclick="filterFromTopic('Burning Issues')" class="text-left group p-6 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-gold-400/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-red-100 group-hover:bg-gold-400 text-red-600 group-hover:text-navy-950 flex items-center justify-center text-xl mb-5 transition-colors">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-white transition-colors" data-i18n="topicBurnTitle">Current Burning Issues</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-300 mt-2 leading-relaxed transition-colors" data-i18n="topicBurnDesc">In-depth coverage of major national & international debates shaping headlines today.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600 group-hover:text-gold-400 mt-5">
+            <span>View Analysis</span>
+            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </button>
+
+        <!-- Card 4: General Studies (GS) -->
+        <button onclick="filterFromTopic('GS')" class="text-left group p-6 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-gold-400/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 group-hover:bg-gold-400 text-emerald-700 group-hover:text-navy-950 flex items-center justify-center text-xl mb-5 transition-colors">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-white transition-colors" data-i18n="topicGsTitle">General Studies (GS)</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-300 mt-2 leading-relaxed transition-colors" data-i18n="topicGsDesc">High-yield static concepts linked with current affairs for UPSC, UGC NET & State PCS.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600 group-hover:text-gold-400 mt-5">
+            <span>View Analysis</span>
+            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. LATEST ANALYSIS / VIDEO FEED ===================== -->
+  <section id="analysis" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Filter Tabs -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-gold-600 font-semibold text-xs tracking-widest uppercase">Deep Dives & Explainers</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2" data-i18n="analysisTitle">Latest Analysis</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="filterTabs" class="flex flex-wrap gap-2">
+          <button data-category="All" onclick="setFilter('All')" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-navy-900 text-white shadow-sm">All</button>
+          <button data-category="Economics" onclick="setFilter('Economics')" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-navy-700">Economics</button>
+          <button data-category="Polity" onclick="setFilter('Polity')" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-navy-700">Polity</button>
+          <button data-category="Burning Issues" onclick="setFilter('Burning Issues')" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-navy-700">Burning Issues</button>
+          <button data-category="GS" onclick="setFilter('GS')" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-navy-700">GS</button>
+        </div>
+      </div>
+
+      <!-- Analysis Cards Grid (Populated via JS) -->
+      <div id="analysisGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. ABOUT / MISSION SECTION ===================== -->
+  <section id="about" class="py-16 sm:py-24 bg-navy-900 text-white relative overflow-hidden">
+    <div class="absolute right-0 top-0 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7">
+          <span class="text-gold-400 font-semibold text-xs tracking-widest uppercase">About Arth Core</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2 mb-6" data-i18n="aboutTitle">Turning Complex News Into Clear Concepts</h2>
+          <p class="text-slate-300 text-base leading-relaxed mb-5" data-i18n="aboutP1">
+            <strong>Arth Core</strong> is an independent educational platform and YouTube channel dedicated to decoding the economic, political, and social forces shaping India and the world.
+          </p>
+          <p class="text-slate-300 text-base leading-relaxed mb-8" data-i18n="aboutP2">
+            Whether you are preparing for UPSC, UGC NET, State PCS, or simply want to stay informed beyond sensational headlines, we bring you structured, bilingual (English + हिंदी) analysis grounded in authentic reports, government data, and constitutional principles.
+          </p>
+
+          <!-- Value Props -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-navy-800/80 border border-navy-700">
+              <i class="fa-solid fa-database text-gold-400 text-lg mb-2"></i>
+              <h4 class="font-semibold text-sm text-white">Authentic Data</h4>
+              <p class="text-xs text-slate-400 mt-1">RBI, Economic Survey & official reports.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-800/80 border border-navy-700">
+              <i class="fa-solid fa-lightbulb text-gold-400 text-lg mb-2"></i>
+              <h4 class="font-semibold text-sm text-white">Clear Concepts</h4>
+              <p class="text-xs text-slate-400 mt-1">Complex jargon simplified step-by-step.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-800/80 border border-navy-700">
+              <i class="fa-solid fa-graduation-cap text-gold-400 text-lg mb-2"></i>
+              <h4 class="font-semibold text-sm text-white">Smart Prep</h4>
+              <p class="text-xs text-slate-400 mt-1">Exam-oriented structure & key takeaways.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="p-8 rounded-2xl bg-gradient-to-br from-navy-800 to-navy-950 border border-gold-400/20 shadow-2xl">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 rounded-xl bg-gold-400 text-navy-950 flex items-center justify-center font-display font-extrabold text-xl">AC</div>
+              <div>
+                <h3 class="font-display font-bold text-lg text-white">Arth Core Mission</h3>
+                <p class="text-xs text-gold-400 tracking-wide uppercase">Analyze • Understand • Stay Ahead</p>
+              </div>
+            </div>
+            <blockquote class="text-slate-300 italic text-sm sm:text-base leading-relaxed border-l-2 border-gold-400 pl-4 mb-6">
+              "डेटा, फैक्ट्स और गहराई के साथ हर खबर के पीछे का असली मतलब समझें — स्मार्ट तरीके से अपनी तैयारी और समझ को मज़बूत बनाएँ।"
+            </blockquote>
+            <div class="flex items-center justify-between pt-4 border-t border-navy-700/80 text-xs text-slate-400">
+              <span><i class="fa-solid fa-circle-check text-gold-400 mr-1.5"></i>Free Open Learning</span>
+              <span><i class="fa-solid fa-globe text-gold-400 mr-1.5"></i>English & हिंदी</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. NEWSLETTER SIGNUP & FOOTER ===================== -->
+  <section id="contact" class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="p-8 sm:p-12 rounded-3xl bg-slate-50 border border-slate-200 shadow-sm">
+        <div class="w-12 h-12 rounded-xl bg-gold-400/20 text-gold-600 flex items-center justify-center text-xl mx-auto mb-4">
+          <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy-900" data-i18n="newsTitle">Get Weekly Briefing Notes</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-xl mx-auto" data-i18n="newsDesc">
+          Subscribe to receive crisp summaries of burning issues, PDF notes, and new YouTube video alerts directly in your inbox.
+        </p>
+
+        <form id="newsletterForm" onsubmit="handleNewsletterSubmit(event)" class="mt-7 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+          <input
+            type="email"
+            id="newsletterEmail"
+            required
+            placeholder="Enter your email address"
+            class="flex-1 px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400"
+          />
+          <button type="submit" class="px-6 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-colors shadow-md whitespace-nowrap">
+            Join Free
+          </button>
+        </form>
+
+        <!-- Client-side confirmation message box -->
+        <div id="newsletterSuccess" class="hidden mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Thank you for subscribing to Arth Core! We'll keep you updated.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-gold-400 text-navy-950 flex items-center justify-center font-display font-extrabold text-base">AC</div>
+          <div>
+            <span class="block font-display font-bold text-white">Arth Core</span>
+            <span class="block text-[10px] tracking-[0.18em] text-slate-400 uppercase">Current Burning Issues</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+          <a href="#home" class="hover:text-gold-400 transition-colors">Home</a>
+          <a href="#topics" class="hover:text-gold-400 transition-colors">Topics</a>
+          <a href="#analysis" class="hover:text-gold-400 transition-colors">Analysis</a>
+          <a href="#about" class="hover:text-gold-400 transition-colors">About</a>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="flex items-center gap-3">
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-lg bg-navy-900 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-10 h-10 rounded-lg bg-navy-900 hover:bg-sky-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+            <i class="fa-brands fa-telegram"></i>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-lg bg-navy-900 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" class="w-10 h-10 rounded-lg bg-navy-900 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-navy-800/80 text-center text-xs text-slate-500">
+        &copy; <span id="year"></span> <strong>Arth Core</strong>. All rights reserved. Built for analytical learning & smart exam preparation.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== INTERACTIVE ANALYSIS MODAL ===================== -->
+  <div id="analysisModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+    <div class="animate-modal bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <!-- Modal Header -->
+      <div class="relative p-6 sm:p-8 bg-navy-900 text-white rounded-t-2xl">
+        <button onclick="closeModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <span id="modalCategory" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-gold-400 text-navy-950 mb-3"></span>
+        <h3 id="modalTitle" class="font-display font-bold text-xl sm:text-2xl leading-snug pr-8"></h3>
+        <div class="flex flex-wrap items-center gap-4 mt-3 text-xs text-slate-300">
+          <span><i class="fa-regular fa-calendar mr-1 text-gold-400"></i><span id="modalDate"></span></span>
+          <span><i class="fa-regular fa-clock mr-1 text-gold-400"></i><span id="modalTime"></span></span>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8">
+        <p id="modalSummary" class="text-slate-700 text-sm sm:text-base leading-relaxed mb-5"></p>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 mb-6">
+          <h4 class="font-display font-bold text-sm text-navy-900 mb-2.5 flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-gold-600"></i>
+            Key Takeaways / मुख्य बिंदु
+          </h4>
+          <ul id="modalPoints" class="space-y-2 text-sm text-slate-700 list-disc list-inside"></ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="flex-1 px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+            <i class="fa-brands fa-youtube text-base"></i>
+            <span>Watch Full Video on YouTube</span>
+          </a>
+          <button onclick="closeModal()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== JAVASCRIPT LOGIC ===================== -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Realistic sample analysis dataset
+    const analysisItems = [
+      {
+        id: 1,
+        category: 'Economics',
+        title: 'India–China Trade Trends: Deficit, Dependencies & Supply Chains',
+        date: 'Dec 15, 2026',
+        readTime: '12 min watch',
+        icon: 'fa-chart-column',
+        accent: 'from-amber-500 to-orange-600',
+        summary: 'An evidence-backed look at bilateral trade volumes, key intermediate imports, PLI scheme impact, and what the latest data means for India’s manufacturing self-reliance.',
+        points: [
+          'Sector-wise breakdown of electronics, APIs, and industrial machinery imports.',
+          'Comparison of bilateral trade deficit trends over the last five fiscal years.',
+          'Strategic policy levers: PLI, diversification, and trade agreements.'
+        ]
+      },
+      {
+        id: 2,
+        category: 'Economics',
+        title: 'Union Budget Highlights: Capex, Fiscal Deficit & Middle-Class Impact',
+        date: 'Dec 10, 2026',
+        readTime: '15 min watch',
+        icon: 'fa-landmark-dome',
+        accent: 'from-navy-700 to-navy-900',
+        summary: 'A crisp walkthrough of the Budget’s revenue vs. capital expenditure priorities, fiscal consolidation roadmap, and major announcements affecting taxpayers and students.',
+        points: [
+          'Fiscal deficit target and the path under the FRBM framework.',
+          'Capital expenditure push in railways, highways, and green energy.',
+          'Direct tax slabs and key allocations for education and rural development.'
+        ]
+      },
+      {
+        id: 3,
+        category: 'Polity',
+        title: 'Constitutional Amendments Explained: Key Changes & Landmark Cases',
+        date: 'Dec 06, 2026',
+        readTime: '10 min read',
+        icon: 'fa-scale-balanced',
+        accent: 'from-blue-600 to-indigo-800',
+        summary: 'A structured guide to Article 368, the Basic Structure Doctrine, and the most frequently asked Constitutional Amendments in UPSC and State PCS exams.',
+        points: [
+          'Procedure for simple, special, and state-ratified amendments.',
+          'Evolution from Shankari Prasad to Kesavananda Bharati judgment.',
+          'High-yield revision list: 42nd, 44th, 73rd, 74th, and 101st–106th Amendments.'
+        ]
+      },
+      {
+        id: 4,
+        category: 'Burning Issues',
+        title: 'Monetary Policy & Inflation: How RBI Balances Growth and Prices',
+        date: 'Dec 02, 2026',
+        readTime: '11 min watch',
+        icon: 'fa-fire-flame-curved',
+        accent: 'from-red-600 to-rose-800',
+        summary: 'Decoding the Monetary Policy Committee (MPC) decision, repo rate transmission, food inflation pressures, and its direct impact on EMIs and everyday household budgets.',
+        points: [
+          'Understanding CPI vs. Core inflation trends in India.',
+          'How repo rate changes influence bank lending and economic growth.',
+          'Balancing growth momentum while keeping inflation near the 4% target.'
+        ]
+      },
+      {
+        id: 5,
+        category: 'GS',
+        title: 'Regional Rural Banks (RRBs): Origin, Structure & Modern Reforms',
+        date: 'Nov 28, 2026',
+        readTime: '8 min read',
+        icon: 'fa-building-columns',
+        accent: 'from-emerald-600 to-teal-800',
+        summary: 'From the Narsimham Committee recommendations in 1975 to the RRB Act 1976 and recent amalgamations—everything you need to know for banking and GS exams.',
+        points: [
+          'Established on 2 October 1975; first RRB was Prathama Bank (Moradabad).',
+          'Ownership structure: Central Govt (50%), State Govt (15%), Sponsor Bank (35%).',
+          'Role in financial inclusion, priority sector lending, and rural credit.'
+        ]
+      },
+      {
+        id: 6,
+        category: 'Burning Issues',
+        title: 'Global Oil Prices & India’s Energy Security Strategy',
+        date: 'Nov 22, 2026',
+        readTime: '14 min watch',
+        icon: 'fa-globe',
+        accent: 'from-slate-700 to-navy-900',
+        summary: 'Analyzing crude oil volatility, OPEC+ supply decisions, rupee-dollar dynamics, and how India is accelerating renewables and ethanol blending.',
+        points: [
+          'Impact of a $10 rise in crude oil on India’s Current Account Deficit (CAD).',
+          'Diversification of crude suppliers and strategic petroleum reserves.',
+          'Clean energy transition targets and green hydrogen initiatives.'
+        ]
+      }
+    ];
+
+    let activeCategory = 'All';
+    let currentLang = 'en';
+
+    // Bilingual translation dictionary for key UI strings
+    const translations = {
+      en: {
+        heroBadge: 'Data-Driven Analysis • Bilingual Platform',
+        heroTitle: 'Understand the Story Behind <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">Every Headline</span>',
+        heroSubtitle: 'Clear, authentic, and research-backed breakdowns of <strong>Economics, Polity, Current Burning Issues & General Studies (GS)</strong>—built for curious minds and competitive exam aspirants.',
+        ctaExplore: 'Explore Latest Analysis',
+        ctaYoutube: 'Visit YouTube Channel',
+        stat1: 'Data-Backed Research',
+        stat2: 'Exam-Relevant Pillars',
+        stat3: 'Easy Bilingual Concepts',
+        topicsTitle: 'Featured Topics',
+        topicsDesc: 'Click any topic card below to instantly filter the latest videos and analysis articles.',
+        analysisTitle: 'Latest Analysis',
+        aboutTitle: 'Turning Complex News Into Clear Concepts',
+        aboutP1: '<strong>Arth Core</strong> is an independent educational platform and YouTube channel dedicated to decoding the economic, political, and social forces shaping India and the world.',
+        aboutP2: 'Whether you are preparing for UPSC, UGC NET, State PCS, or simply want to stay informed beyond sensational headlines, we bring you structured, bilingual (English + हिंदी) analysis grounded in authentic reports, government data, and constitutional principles.',
+        newsTitle: 'Get Weekly Briefing Notes',
+        newsDesc: 'Subscribe to receive crisp summaries of burning issues, PDF notes, and new YouTube video alerts directly in your inbox.'
+      },
+      hi: {
+        heroBadge: 'डेटा-आधारित विश्लेषण • द्विभाषी मंच',
+        heroTitle: 'हर बड़ी खबर के पीछे की <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">असली कहानी समझें</span>',
+        heroSubtitle: '<strong>अर्थशास्त्र (Economics), राजव्यवस्था (Polity), समसामयिक मुद्दे और सामान्य अध्ययन (GS)</strong> का सटीक और आसान विश्लेषण—छात्रों और जागरूक पाठकों के लिए।',
+        ctaExplore: 'लेटेस्ट विश्लेषण देखें',
+        ctaYoutube: 'YouTube चैनल पर जाएँ',
+        stat1: 'डेटा-आधारित शोध',
+        stat2: 'परीक्षा-उपयोगी स्तंभ',
+        stat3: 'सरल द्विभाषी अवधारणाएँ',
+        topicsTitle: 'प्रमुख विषय',
+        topicsDesc: 'नीचे दिए गए किसी भी विषय कार्ड पर क्लिक करके संबंधित वीडियो और विश्लेषण तुरंत फ़िल्टर करें।',
+        analysisTitle: 'लेटेस्ट विश्लेषण',
+        aboutTitle: 'जटिल खबरों को सरल अवधारणाओं में बदलना',
+        aboutP1: '<strong>Arth Core</strong> एक स्वतंत्र शैक्षिक मंच और YouTube चैनल है, जो भारत और विश्व को आकार देने वाले आर्थिक, राजनीतिक और सामाजिक मुद्दों का गहरा विश्लेषण प्रस्तुत करता है।',
+        aboutP2: 'चाहे आप UPSC, UGC NET, State PCS की तैयारी कर रहे हों या सिर्फ़ खबरों को सही संदर्भ में समझना चाहते हों, यहाँ आपको प्रामाणिक डेटा और रिपोर्ट्स पर आधारित सरल द्विभाषी (English + हिंदी) विश्लेषण मिलता है।',
+        newsTitle: 'साप्ताहिक ब्रीफिंग नोट्स पाएँ',
+        newsDesc: 'बर्निंग इश्यूज़ का संक्षिप्त सारांश, PDF नोट्स और नए YouTube वीडियो के अलर्ट सीधे अपने ईमेल पर प्राप्त करें।'
+      }
+    };
+
+    // Toggle EN / HI language
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      const dict = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+      document.getElementById('langLabel').textContent = currentLang === 'en' ? 'EN / हिंदी' : 'हिंदी / EN';
+      document.getElementById('langLabelMobile').textContent = currentLang === 'en' ? 'हिंदी' : 'EN';
+    }
+
+    // Render Analysis Cards
+    function renderAnalysisCards() {
+      const grid = document.getElementById('analysisGrid');
+      const filtered = activeCategory === 'All'
+        ? analysisItems
+        : analysisItems.filter(item => item.category === activeCategory);
+
+      grid.innerHTML = filtered.map(item => `
+        <article onclick="openModal(${item.id})" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-400/60 transition-all duration-300 flex flex-col">
+          <!-- Visual Banner -->
+          <div class="h-44 bg-gradient-to-br ${item.accent} relative p-5 flex flex-col justify-between text-white">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-[11px] font-semibold tracking-wide">${item.category}</span>
+              <div class="w-9 h-9 rounded-full bg-black/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <i class="fa-solid ${item.icon} text-sm"></i>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-white/90 font-medium">
+              <span class="w-7 h-7 rounded-full bg-gold-400 text-navy-950 flex items-center justify-center shadow">
+                <i class="fa-solid fa-play text-[10px] ml-0.5"></i>
+              </span>
+              <span>Click for Quick Summary</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-gold-600 transition-colors leading-snug mb-2.5">
+              ${item.title}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-5 flex-1">
+              ${item.summary}
+            </p>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span><i class="fa-regular fa-calendar mr-1 text-gold-600"></i>${item.date}</span>
+              <span class="font-medium text-navy-800"><i class="fa-regular fa-clock mr-1 text-gold-600"></i>${item.readTime}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Set Category Filter
+    function setFilter(category) {
+      activeCategory = category;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        if (btn.getAttribute('data-category') === category) {
+          btn.className = 'filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-navy-900 text-white shadow-sm';
+        } else {
+          btn.className = 'filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-navy-700';
+        }
+      });
+      renderAnalysisCards();
+    }
+
+    // Scroll & Filter from Topic Card
+    function filterFromTopic(category) {
+      setFilter(category);
+      document.getElementById('analysis').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Modal Controls
+    function openModal(id) {
+      const item = analysisItems.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('modalCategory').textContent = item.category;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDate').textContent = item.date;
+      document.getElementById('modalTime').textContent = item.readTime;
+      document.getElementById('modalSummary').textContent = item.summary;
+      document.getElementById('modalPoints').innerHTML = item.points.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('analysisModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('analysisModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'analysisModal') {
+        closeModal();
+      }
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      menu.classList.toggle('hidden');
+      if (menu.classList.contains('hidden')) {
+        icon.className = 'fa-solid fa-bars text-xl';
+      } else {
+        icon.className = 'fa-solid fa-xmark text-xl';
+      }
+    }
+
+    // Newsletter form confirmation
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('newsletterEmail');
+      if (!emailInput.value.trim()) return;
+      document.getElementById('newsletterSuccess').classList.remove('hidden');
+      emailInput.value = '';
+    }
+
+    // Initial render
+    renderAnalysisCards();
+  </script>
+</body>
+</html>
