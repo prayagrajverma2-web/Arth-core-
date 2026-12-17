@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arth Core — Current Affairs & Political Science</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background-color: #f8fafc;
+        }
+        header {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #38bdf8;
+        }
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #38bdf8;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 4.5rem 2rem;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #cbd5e1;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+        .section-title {
+            font-size: 1.75rem;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #38bdf8;
+            display: inline-block;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            color: #1e3a8a;
+            margin-bottom: 0.75rem;
+        }
+        .card p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            nav a {
+                margin: 0 0.75rem;
+            }
+            .hero h1 {
+                font-size: 1.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Arth Core</div>
+        <nav>
+            <a href="#issues">Burning Issues</a>
+            <a href="#polsci">Political Science</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Arth Core</h1>
+        <p>Analytical perspectives on global current affairs, economic policy, and foundational political science frameworks.</p>
+    </section>
+
+    <main class="container">
+        <section id="issues">
+            <h2 class="section-title">Current Burning Issues</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Geopolitics & Supply Chains</h3>
+                    <p>Examining trade realignments, strategic chokepoints, and the shift toward resilient, diversified global manufacturing networks.</p>
+                </div>
+                <div class="card">
+                    <h3>AI Governance & Digital Sovereignty</h3>
+                    <p>Analyzing regulatory frameworks, data localization policies, and international competition over emerging technologies.</p>
+                </div>
+                <div class="card">
+                    <h3>Climate Finance & Transition</h3>
+                    <p>Exploring green funding mechanisms, carbon border adjustments, and the balance between development and sustainability.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="polsci">
+            <h2 class="section-title">Political Science Foundations</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Constitutionalism & Federalism</h3>
+                    <p>Core principles of power-sharing, judicial review, checks and balances, and Centre-State relations.</p>
+                </div>
+                <div class="card">
+                    <h3>IR Theories</h3>
+                    <p>Understanding global order through Realism, Liberalism, Constructivism, and the dynamics of multipolarity.</p>
+                </div>
+                <div class="card">
+                    <h3>Political Theory</h3>
+                    <p>Foundational concepts of justice, liberty, equality, democracy, and state legitimacy across thinkers and eras.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="card">
+            <h3>About Arth Core</h3>
+            <p>Arth Core provides structured, clear, and concept-driven insights connecting economics, current affairs, and political science.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Arth Core. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
