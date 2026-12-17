@@ -1,189 +1,573 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arth Core — Current Affairs & Political Science</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
-            line-height: 1.6;
-            color: #1e293b;
-            background-color: #f8fafc;
-        }
-        header {
-            background-color: #0f172a;
-            color: #ffffff;
-            padding: 1rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            color: #38bdf8;
-        }
-        nav a {
-            color: #e2e8f0;
-            text-decoration: none;
-            margin-left: 1.5rem;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
-        nav a:hover {
-            color: #38bdf8;
-        }
-        .hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-            color: #ffffff;
-            padding: 4.5rem 2rem;
-            text-align: center;
-        }
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            font-weight: 800;
-        }
-        .hero p {
-            font-size: 1.15rem;
-            max-width: 700px;
-            margin: 0 auto;
-            color: #cbd5e1;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 3.5rem 1.5rem;
-        }
-        .section-title {
-            font-size: 1.75rem;
-            color: #0f172a;
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 3px solid #38bdf8;
-            display: inline-block;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
-        .card {
-            background: #ffffff;
-            border-radius: 10px;
-            padding: 1.75rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
-            border: 1px solid #e2e8f0;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-        .card h3 {
-            font-size: 1.25rem;
-            color: #1e3a8a;
-            margin-bottom: 0.75rem;
-        }
-        .card p {
-            color: #475569;
-            font-size: 0.95rem;
-        }
-        footer {
-            background-color: #0f172a;
-            color: #94a3b8;
-            text-align: center;
-            padding: 2rem 1rem;
-            font-size: 0.9rem;
-        }
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 0.75rem;
-            }
-            nav a {
-                margin: 0 0.75rem;
-            }
-            .hero h1 {
-                font-size: 1.85rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arth Core — Current Burning Issues & Political Science</title>
+  <style>
+    :root {
+      --navy-950: #0a1120;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --sidebar-w: 270px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--navy-900);
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--navy-900);
+      color: #f8fafc;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--navy-800);
+      z-index: 100;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--navy-800);
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--slate-300);
+    }
+
+    .nav-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-500);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      padding-left: 0.75rem;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      color: var(--slate-300);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      margin-bottom: 0.2rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--navy-800);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      border-left: 3px solid var(--accent);
+      padding-left: calc(0.75rem - 3px);
+    }
+
+    .sidebar-footer {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      border-top: 1px solid var(--navy-800);
+      padding-top: 1rem;
+    }
+
+    /* Mobile Header */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--navy-900);
+      color: #fff;
+      padding: 0 1rem;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 110;
+      border-bottom: 1px solid var(--navy-800);
+    }
+
+    .menu-btn {
+      background: var(--navy-800);
+      border: 1px solid var(--slate-700);
+      color: #fff;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      width: calc(100% - var(--sidebar-w));
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding: 4.5rem 2.5rem 4rem;
+      border-bottom: 1px solid var(--navy-800);
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--slate-300);
+      max-width: 700px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Sections */
+    .content-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.75rem 2.5rem 4rem;
+    }
+
+    .section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--slate-600);
+      font-size: 0.96rem;
+      margin-top: 0.35rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 0.55rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+      margin-bottom: 1rem;
+    }
+
+    .card-points {
+      list-style: none;
+      border-top: 1px solid var(--slate-100);
+      padding-top: 0.85rem;
+      font-size: 0.85rem;
+      color: var(--slate-700);
+    }
+
+    .card-points li {
+      padding: 0.25rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .card-points li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .brief-box {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--navy-900);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .brief-box h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 0.4rem;
+    }
+
+    .brief-box p {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+    }
+
+    footer {
+      border-top: 1px solid var(--slate-200);
+      padding: 1.75rem 2.5rem;
+      color: var(--slate-500);
+      font-size: 0.85rem;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .mobile-bar {
+        display: flex;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        top: 58px;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main {
+        margin-left: 0;
+        width: 100%;
+        padding-top: 58px;
+      }
+
+      .hero,
+      .content-wrap {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="mobile-bar">
+    <strong>Arth Core</strong>
+    <button class="menu-btn" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">Menu</button>
+  </header>
 
-    <header>
-        <div class="logo">Arth Core</div>
-        <nav>
-            <a href="#issues">Burning Issues</a>
-            <a href="#polsci">Political Science</a>
-            <a href="#about">About</a>
-        </nav>
-    </header>
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-badge">AC</div>
+        <div>
+          <div class="brand-title">Arth Core</div>
+          <div class="brand-sub">Policy & Political Desk</div>
+        </div>
+      </div>
 
-    <section class="hero">
-        <h1>Arth Core</h1>
-        <p>Analytical perspectives on global current affairs, economic policy, and foundational political science frameworks.</p>
+      <div class="nav-group">
+        <div class="nav-label">Overview</div>
+        <a class="nav-link active" href="#hero" onclick="closeNav()">Home & Briefing</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Current Burning Issues</div>
+        <a class="nav-link" href="#burning-issues" onclick="closeNav()">Geopolitics & Supply Chains</a>
+        <a class="nav-link" href="#burning-issues" onclick="closeNav()">AI Governance & Sovereignty</a>
+        <a class="nav-link" href="#burning-issues" onclick="closeNav()">Climate Finance & Transition</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Political Science</div>
+        <a class="nav-link" href="#pol-sci" onclick="closeNav()">Federalism & Institutions</a>
+        <a class="nav-link" href="#pol-sci" onclick="closeNav()">IR Theories</a>
+        <a class="nav-link" href="#pol-sci" onclick="closeNav()">Political Theory</a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      Arth Core Study Portal • Structured Analytical Notes
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-pill">ARTH CORE • DIGITAL POLICY & POLITY DESK</div>
+        <h1>Connecting Global Shifts with Political Science Foundations</h1>
+        <p>Clear, structured lecture briefs and analytical frameworks covering current burning issues and core political science concepts for learners and exam aspirants.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#burning-issues">Explore Burning Issues</a>
+          <a class="btn-secondary" href="#pol-sci">Study Political Science</a>
+        </div>
+      </div>
     </section>
 
-    <main class="container">
-        <section id="issues">
-            <h2 class="section-title">Current Burning Issues</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>Geopolitics & Supply Chains</h3>
-                    <p>Examining trade realignments, strategic chokepoints, and the shift toward resilient, diversified global manufacturing networks.</p>
-                </div>
-                <div class="card">
-                    <h3>AI Governance & Digital Sovereignty</h3>
-                    <p>Analyzing regulatory frameworks, data localization policies, and international competition over emerging technologies.</p>
-                </div>
-                <div class="card">
-                    <h3>Climate Finance & Transition</h3>
-                    <p>Exploring green funding mechanisms, carbon border adjustments, and the balance between development and sustainability.</p>
-                </div>
-            </div>
-        </section>
+    <div class="content-wrap">
+      <section class="section" id="burning-issues">
+        <div class="section-header">
+          <div class="section-kicker">Module 01 • Contemporary Desk</div>
+          <h2 class="section-title">Current Burning Issues</h2>
+          <p class="section-desc">Key structural debates shaping international diplomacy, technology policy, and global economics.</p>
+        </div>
 
-        <section id="polsci">
-            <h2 class="section-title">Political Science Foundations</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>Constitutionalism & Federalism</h3>
-                    <p>Core principles of power-sharing, judicial review, checks and balances, and Centre-State relations.</p>
-                </div>
-                <div class="card">
-                    <h3>IR Theories</h3>
-                    <p>Understanding global order through Realism, Liberalism, Constructivism, and the dynamics of multipolarity.</p>
-                </div>
-                <div class="card">
-                    <h3>Political Theory</h3>
-                    <p>Foundational concepts of justice, liberty, equality, democracy, and state legitimacy across thinkers and eras.</p>
-                </div>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="card-tag">Geopolitics</span>
+              <h3>Multipolarity & Supply Chain Realignment</h3>
+              <p>Strategic competition is reshaping global trade corridors, semiconductor manufacturing, and maritime chokepoints through friend-shoring and regional blocs.</p>
             </div>
-        </section>
+            <ul class="card-points">
+              <li>Critical minerals & chip resilience</li>
+              <li>Indo-Pacific & West Asia corridors</li>
+              <li>Strategic autonomy in middle powers</li>
+            </ul>
+          </article>
 
-        <section id="about" class="card">
-            <h3>About Arth Core</h3>
-            <p>Arth Core provides structured, clear, and concept-driven insights connecting economics, current affairs, and political science.</p>
-        </section>
-    </main>
+          <article class="card">
+            <div>
+              <span class="card-tag">AI Governance</span>
+              <h3>Frontier AI Regulation & Digital Sovereignty</h3>
+              <p>States are balancing rapid innovation with safety guardrails, compute infrastructure control, data localization, and cross-border governance norms.</p>
+            </div>
+            <ul class="card-points">
+              <li>Risk-tiered regulatory frameworks</li>
+              <li>Sovereign compute & public datasets</li>
+              <li>Algorithmic accountability & elections</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag">Climate Finance</span>
+              <h3>Green Transition & Global South Funding</h3>
+              <p>Closing the adaptation and mitigation finance gap requires reforming multilateral development banks, concessional lending, and carbon market rules.</p>
+            </div>
+            <ul class="card-points">
+              <li>Loss & Damage operationalization</li>
+              <li>Just energy transition partnerships</li>
+              <li>Green taxonomy & debt sustainability</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="pol-sci">
+        <div class="section-header">
+          <div class="section-kicker">Module 02 • Core Discipline</div>
+          <h2 class="section-title">Political Science Foundations</h2>
+          <p class="section-desc">Foundational conceptual tools to evaluate constitutional design, state behavior, and normative ideas.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="card-tag">Comparative & Indian Polity</span>
+              <h3>Federalism & Separation of Powers</h3>
+              <p>Examines vertical power-sharing between union and constituent units alongside horizontal checks across legislature, executive, and judiciary.</p>
+            </div>
+            <ul class="card-points">
+              <li>Cooperative vs. competitive federalism</li>
+              <li>Fiscal transfers & constitutional commissions</li>
+              <li>Judicial review & institutional balance</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag">International Relations</span>
+              <h3>Core IR Theories</h3>
+              <p>Compares Realism, Liberalism, and Constructivism to explain state survival, institutional cooperation, and identity-driven foreign policy.</p>
+            </div>
+            <ul class="card-points">
+              <li>Balance of power & security dilemma</li>
+              <li>Complex interdependence & regimes</li>
+              <li>Norms, ideas, and strategic culture</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag">Normative Foundations</span>
+              <h3>Political Theory & State Legitimacy</h3>
+              <p>Explores liberty, equality, justice, rights, and citizenship from classical social contract thinkers to contemporary democratic debates.</p>
+            </div>
+            <ul class="card-points">
+              <li>Distributive justice & welfare state</li>
+              <li>Constitutionalism & rule of law</li>
+              <li>Deliberative & participatory democracy</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="brief-box">
+          <h4>Analytical Framework Note</h4>
+          <p>Every topic on Arth Core pairs institutional theory with current policy developments so students can connect conceptual definitions directly to contemporary case studies.</p>
+        </div>
+      </section>
+    </div>
 
     <footer>
-        <p>&copy; 2026 Arth Core. All rights reserved.</p>
+      © 2026 Arth Core • Current Burning Issues & Political Science
     </footer>
+  </main>
 
+  <script>
+    function closeNav() {
+      const sb = document.getElementById('sidebar');
+      if (sb) sb.classList.remove('open');
+    }
+  </script>
 </body>
-</html>
+    </html>
+    
