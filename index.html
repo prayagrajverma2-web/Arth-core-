@@ -1,573 +1,303 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arth Core — Current Burning Issues & Political Science</title>
+  <title>Arth Core | Current Burning Issues</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Poppins & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060c18',
+              900: '#0b1528',
+              800: '#13223d',
+              700: '#1e3358',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            display: ['Poppins', 'Noto Sans Devanagari', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --navy-950: #0a1120;
-      --navy-900: #0f172a;
-      --navy-800: #1e293b;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-300: #cbd5e1;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-      --slate-50: #f8fafc;
-      --accent: #2563eb;
-      --accent-soft: #dbeafe;
-      --sidebar-w: 270px;
+    /* Subtle dot-grid / editorial texture for hero */
+    .hero-grid {
+      background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
     }
-
-    html {
-      scroll-behavior: smooth;
+    ::-webkit-scrollbar-track {
+      background: #0b1528;
     }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--slate-50);
-      color: var(--navy-900);
-      line-height: 1.65;
-      display: flex;
-      min-height: 100vh;
+    ::-webkit-scrollbar-thumb {
+      background: #1e3358;
+      border-radius: 4px;
     }
-
-    /* Sidebar Navigation */
-    .sidebar {
-      width: var(--sidebar-w);
-      background: var(--navy-900);
-      color: #f8fafc;
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      padding: 1.75rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 1px solid var(--navy-800);
-      z-index: 100;
-      transition: transform 0.25s ease;
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d97706;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--navy-800);
-      margin-bottom: 1.5rem;
+    /* Modal animation */
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: #fff;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--slate-300);
-    }
-
-    .nav-group {
-      margin-bottom: 1.5rem;
-    }
-
-    .nav-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--slate-500);
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      padding-left: 0.75rem;
-    }
-
-    .nav-link {
-      display: block;
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
-      color: var(--slate-300);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.15s ease;
-      margin-bottom: 0.2rem;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      background: var(--navy-800);
-      color: #ffffff;
-    }
-
-    .nav-link.active {
-      border-left: 3px solid var(--accent);
-      padding-left: calc(0.75rem - 3px);
-    }
-
-    .sidebar-footer {
-      font-size: 0.78rem;
-      color: var(--slate-500);
-      border-top: 1px solid var(--navy-800);
-      padding-top: 1rem;
-    }
-
-    /* Mobile Header */
-    .mobile-bar {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 58px;
-      background: var(--navy-900);
-      color: #fff;
-      padding: 0 1rem;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 110;
-      border-bottom: 1px solid var(--navy-800);
-    }
-
-    .menu-btn {
-      background: var(--navy-800);
-      border: 1px solid var(--slate-700);
-      color: #fff;
-      padding: 0.4rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    /* Main Content */
-    .main {
-      margin-left: var(--sidebar-w);
-      flex: 1;
-      width: calc(100% - var(--sidebar-w));
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
-      color: #ffffff;
-      padding: 4.5rem 2.5rem 4rem;
-      border-bottom: 1px solid var(--navy-800);
-    }
-
-    .hero-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .hero-pill {
-      display: inline-block;
-      background: rgba(37, 99, 235, 0.2);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #93c5fd;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      margin-bottom: 1.1rem;
-      letter-spacing: 0.03em;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 2.85rem);
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 1.08rem;
-      color: var(--slate-300);
-      max-width: 700px;
-      margin-bottom: 1.75rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    /* Sections */
-    .content-wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2.75rem 2.5rem 4rem;
-    }
-
-    .section {
-      margin-bottom: 3.5rem;
-    }
-
-    .section-header {
-      margin-bottom: 1.5rem;
-    }
-
-    .section-kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.3rem;
-    }
-
-    .section-title {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      letter-spacing: -0.02em;
-    }
-
-    .section-desc {
-      color: var(--slate-600);
-      font-size: 0.96rem;
-      margin-top: 0.35rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .card {
-      background: #ffffff;
-      border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.22rem 0.6rem;
-      border-radius: 6px;
-      margin-bottom: 0.85rem;
-      width: fit-content;
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 0.55rem;
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      color: var(--slate-600);
-      margin-bottom: 1rem;
-    }
-
-    .card-points {
-      list-style: none;
-      border-top: 1px solid var(--slate-100);
-      padding-top: 0.85rem;
-      font-size: 0.85rem;
-      color: var(--slate-700);
-    }
-
-    .card-points li {
-      padding: 0.25rem 0;
-      padding-left: 1rem;
-      position: relative;
-    }
-
-    .card-points li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .brief-box {
-      background: #ffffff;
-      border: 1px solid var(--slate-200);
-      border-left: 4px solid var(--navy-900);
-      border-radius: 10px;
-      padding: 1.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .brief-box h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 0.4rem;
-    }
-
-    .brief-box p {
-      font-size: 0.92rem;
-      color: var(--slate-600);
-    }
-
-    footer {
-      border-top: 1px solid var(--slate-200);
-      padding: 1.75rem 2.5rem;
-      color: var(--slate-500);
-      font-size: 0.85rem;
-      text-align: center;
-      background: #ffffff;
-    }
-
-    @media (max-width: 860px) {
-      .mobile-bar {
-        display: flex;
-      }
-
-      .sidebar {
-        transform: translateX(-100%);
-        top: 58px;
-      }
-
-      .sidebar.open {
-        transform: translateX(0);
-      }
-
-      .main {
-        margin-left: 0;
-        width: 100%;
-        padding-top: 58px;
-      }
-
-      .hero,
-      .content-wrap {
-        padding-left: 1.25rem;
-        padding-right: 1.25rem;
-      }
+    .animate-modal {
+      animation: modalIn 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body>
-  <header class="mobile-bar">
-    <strong>Arth Core</strong>
-    <button class="menu-btn" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">Menu</button>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-400 selection:text-navy-950">
+
+  <!-- ===================== 1. STICKY NAVIGATION BAR ===================== -->
+  <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-navy-700/60 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Mark -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-md shadow-gold-500/20 group-hover:scale-105 transition-transform">
+            <span class="font-display font-extrabold text-navy-950 text-xl tracking-tight">AC</span>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-bold text-xl text-white tracking-wide">Arth <span class="text-gold-400">Core</span></span>
+            <span class="block text-[10px] font-semibold tracking-[0.2em] text-slate-300 uppercase">Current Burning Issues</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+          <a href="#home" class="hover:text-gold-400 transition-colors">Home</a>
+          <a href="#topics" class="hover:text-gold-400 transition-colors">Topics</a>
+          <a href="#analysis" class="hover:text-gold-400 transition-colors">Latest Analysis</a>
+          <a href="#about" class="hover:text-gold-400 transition-colors">About</a>
+          <a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Language Toggle + YouTube CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg border border-navy-700 bg-navy-800 hover:bg-navy-700 text-xs font-semibold text-gold-400 transition-colors flex items-center gap-1.5" title="Switch Language">
+            <i class="fa-solid fa-language text-sm"></i>
+            <span id="langLabel">EN / हिंदी</span>
+          </button>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-md shadow-red-600/20 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+            <i class="fa-brands fa-youtube text-base"></i>
+            <span>Subscribe on YouTube</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex md:hidden items-center gap-2">
+          <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg border border-navy-700 bg-navy-800 text-xs font-semibold text-gold-400">
+            <span id="langLabelMobile">हिंदी</span>
+          </button>
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="p-2.5 rounded-lg text-slate-200 hover:bg-navy-800 focus:outline-none">
+            <i class="fa-solid fa-bars text-xl" id="mobileMenuIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-t border-navy-700/60 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Home</a>
+      <a href="#topics" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Topics</a>
+      <a href="#analysis" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Latest Analysis</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">About</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Contact</a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="mt-3 w-full px-4 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold flex items-center justify-center gap-2">
+        <i class="fa-brands fa-youtube text-base"></i>
+        <span>Subscribe on YouTube</span>
+      </a>
+    </div>
   </header>
 
-  <aside class="sidebar" id="sidebar">
-    <div>
-      <div class="brand">
-        <div class="brand-badge">AC</div>
+  <!-- ===================== 2. HERO SECTION ===================== -->
+  <section id="home" class="relative overflow-hidden bg-navy-950 text-white hero-grid">
+    <!-- Subtle World-Map SVG Motif Background -->
+    <svg class="absolute inset-0 w-full h-full object-cover opacity-[0.07] pointer-events-none" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M160 150 Q210 110 290 130 T380 180 T320 260 T210 240 Z" fill="#fbbf24"/>
+      <path d="M260 300 Q310 280 340 340 T310 470 T260 440 T240 360 Z" fill="#fbbf24"/>
+      <path d="M510 120 Q580 90 660 120 T710 190 T600 220 T500 180 Z" fill="#fbbf24"/>
+      <path d="M520 250 Q600 230 660 280 T630 430 T550 420 T500 320 Z" fill="#fbbf24"/>
+      <path d="M720 130 Q840 90 960 150 T1010 260 T860 310 T730 230 Z" fill="#fbbf24"/>
+      <path d="M900 370 Q970 350 1030 400 T990 480 T900 450 Z" fill="#fbbf24"/>
+      <!-- Latitude / Longitude curves -->
+      <ellipse cx="600" cy="300" rx="540" ry="220" stroke="#fbbf24" stroke-width="0.8" stroke-dasharray="6 6"/>
+      <ellipse cx="600" cy="300" rx="360" ry="220" stroke="#fbbf24" stroke-width="0.6" stroke-dasharray="4 8"/>
+      <line x1="60" y1="300" x2="1140" y2="300" stroke="#fbbf24" stroke-width="0.6" stroke-dasharray="4 6"/>
+      <!-- Glowing focal node (India / Asia region) -->
+      <circle cx="810" cy="245" r="5" fill="#fbbf24"/>
+      <circle cx="810" cy="245" r="14" stroke="#fbbf24" stroke-width="1.2" opacity="0.6"/>
+      <circle cx="810" cy="245" r="28" stroke="#fbbf24" stroke-width="0.8" opacity="0.3"/>
+    </svg>
+
+    <!-- Soft Gradient Glow -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+      <div class="max-w-3xl">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-gold-400/30 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+          <span data-i18n="heroBadge">Data-Driven Analysis • Bilingual Platform</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-white mb-6" data-i18n="heroTitle">
+          Understand the Story Behind <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">Every Headline</span>
+        </h1>
+
+        <!-- Subheading -->
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-9 max-w-2xl" data-i18n="heroSubtitle">
+          Clear, authentic, and research-backed breakdowns of <strong>Economics, Polity, Current Burning Issues & General Studies (GS)</strong>—built for curious minds and competitive exam aspirants.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#analysis" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-500 hover:to-gold-600 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/25 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5">
+            <span data-i18n="ctaExplore">Explore Latest Analysis</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5">
+            <i class="fa-brands fa-youtube text-red-500 text-lg"></i>
+            <span data-i18n="ctaYoutube">Visit YouTube Channel</span>
+          </a>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="mt-14 pt-8 border-t border-navy-800 grid grid-cols-2 sm:grid-cols-3 gap-6">
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-gold-400">100%</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat1">Data-Backed Research</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-white">4 Core</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat2">Exam-Relevant Pillars</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <p class="font-display font-bold text-2xl sm:text-3xl text-white">EN + हिंदी</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat3">Easy Bilingual Concepts</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. FEATURED TOPICS GRID ===================== -->
+  <section id="topics" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-gold-600 font-semibold text-xs tracking-widest uppercase">Core Pillars</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2" data-i18n="topicsTitle">Featured Topics</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="topicsDesc">Click any topic card below to instantly filter the latest videos and analysis articles.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1: Economics & Trade -->
+        <button onclick="filterFromTopic('Economics')" class="text-left group p-6 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-gold-400/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 group-hover:bg-gold-400 text-gold-600 group-hover:text-navy-950 flex items-center justify-center text-xl mb-5 transition-colors">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-white transition-colors" data-i18n="topicEcoTitle">Economics & Trade</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-300 mt-2 leading-relaxed transition-colors" data-i18n="topicEcoDesc">Union Budgets, inflation trends, RBI monetary policy, GDP data, and global trade shifts.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600 group-hover:text-gold-400 mt-5">
+            <span>View Analysis</span>
+            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </button>
+
+        <!-- Card 2: Polity & Governance -->
+        <button onclick="filterFromTopic('Polity')" class="text-left group p-6 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-gold-400/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 group-hover:bg-gold-400 text-navy-800 group-hover:text-navy-950 flex items-center justify-center text-xl mb-5 transition-colors">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-white transition-colors" data-i18n="topicPolTitle">Polity & Governance</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-300 mt-2 leading-relaxed transition-colors" data-i18n="topicPolDesc">Constitutional amendments, Supreme Court verdicts, Parliament bills, and public policy.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600 group-hover:text-gold-400 mt-5">
+            <span>View Analysis</span>
+            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </button>
+
+        <!-- Card 3: Current Burning Issues -->
+        <button onclick="filterFromTopic('Burning Issues')" class="text-left group p-6 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-gold-400/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-red-100 group-hover:bg-gold-400 text-red-600 group-hover:text-navy-950 flex items-center justify-center text-xl mb-5 transition-colors">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-white transition-colors" data-i18n="topicBurnTitle">Current Burning Issues</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-300 mt-2 leading-relaxed transition-colors" data-i18n="topicBurnDesc">In-depth coverage of major national & international debates shaping headlines today.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600 group-hover:text-gold-400 mt-5">
+            <span>View Analysis</span>
+            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </button>
+
+        <!-- Card 4: General Studies (GS) -->
+        <button onclick="filterFromTopic('GS')" class="text-left group p-6 rounded-2xl bg-slate-50 hover:bg-navy-900 border border-slate-200 hover:border-gold-400/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 group-hover:bg-gold-400 text-emerald-700 group-hover:text-navy-950 flex items-center justify-center text-xl mb-5 transition-colors">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-white transition-colors" data-i18n="topicGsTitle">General Studies (GS)</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-300 mt-2 leading-relaxed transition-colors" data-i18n="topicGsDesc">High-yield static concepts linked with current affairs for UPSC, UGC NET & State PCS.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600 group-hover:text-gold-400 mt-5">
+            <span>View Analysis</span>
+            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. LATEST ANALYSIS / VIDEO FEED ===================== -->
+  <section id="analysis" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Filter Tabs -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
-          <div class="brand-title">Arth Core</div>
-          <div class="brand-sub">Policy & Political Desk</div>
+          <span class="text-gold-600 font-semibold text-xs tracking-widest uppercase">Deep Dives & Explainers</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2" data-i18n="analysisTitle">Latest Analysis</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="filterTabs" class="flex flex-wrap gap-2">
+          <button data-category="All" onclick="setFilter('All')" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-navy-900 text-white shadow-sm">All</button>
+          <button data-category="Economics" onclick="setFilter('Economics')" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-navy-700">Economics</button>
+          <button data-category="Polity" onclick="setFilter('Polity')" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-navy-700">Polity</button>
+          <button data-category="Burning Issues" onclick="setFilter('Burning Issues')" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-navy-700">Burning Issues</button>
+          <button data-category="GS" onclick="setFilter('GS')" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-navy-700">GS</button>
         </div>
       </div>
 
-      <div class="nav-group">
-        <div class="nav-label">Overview</div>
-        <a class="nav-link active" href="#hero" onclick="closeNav()">Home & Briefing</a>
-      </div>
-
-      <div class="nav-group">
-        <div class="nav-label">Current Burning Issues</div>
-        <a class="nav-link" href="#burning-issues" onclick="closeNav()">Geopolitics & Supply Chains</a>
-        <a class="nav-link" href="#burning-issues" onclick="closeNav()">AI Governance & Sovereignty</a>
-        <a class="nav-link" href="#burning-issues" onclick="closeNav()">Climate Finance & Transition</a>
-      </div>
-
-      <div class="nav-group">
-        <div class="nav-label">Political Science</div>
-        <a class="nav-link" href="#pol-sci" onclick="closeNav()">Federalism & Institutions</a>
-        <a class="nav-link" href="#pol-sci" onclick="closeNav()">IR Theories</a>
-        <a class="nav-link" href="#pol-sci" onclick="closeNav()">Political Theory</a>
-      </div>
+      <!-- Analysis Cards Grid (Populated via JS) -->
+      <div id="analysisGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </div>
+  </section>
 
-    <div class="sidebar-footer">
-      Arth Core Study Portal • Structured Analytical Notes
-    </div>
-  </aside>
-
-  <main class="main">
-    <section class="hero" id="hero">
-      <div class="hero-inner">
-        <div class="hero-pill">ARTH CORE • DIGITAL POLICY & POLITY DESK</div>
-        <h1>Connecting Global Shifts with Political Science Foundations</h1>
-        <p>Clear, structured lecture briefs and analytical frameworks covering current burning issues and core political science concepts for learners and exam aspirants.</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#burning-issues">Explore Burning Issues</a>
-          <a class="btn-secondary" href="#pol-sci">Study Political Science</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="content-wrap">
-      <section class="section" id="burning-issues">
-        <div class="section-header">
-          <div class="section-kicker">Module 01 • Contemporary Desk</div>
-          <h2 class="section-title">Current Burning Issues</h2>
-          <p class="section-desc">Key structural debates shaping international diplomacy, technology policy, and global economics.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <div>
-              <span class="card-tag">Geopolitics</span>
-              <h3>Multipolarity & Supply Chain Realignment</h3>
-              <p>Strategic competition is reshaping global trade corridors, semiconductor manufacturing, and maritime chokepoints through friend-shoring and regional blocs.</p>
-            </div>
-            <ul class="card-points">
-              <li>Critical minerals & chip resilience</li>
-              <li>Indo-Pacific & West Asia corridors</li>
-              <li>Strategic autonomy in middle powers</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <div>
-              <span class="card-tag">AI Governance</span>
-              <h3>Frontier AI Regulation & Digital Sovereignty</h3>
-              <p>States are balancing rapid innovation with safety guardrails, compute infrastructure control, data localization, and cross-border governance norms.</p>
-            </div>
-            <ul class="card-points">
-              <li>Risk-tiered regulatory frameworks</li>
-              <li>Sovereign compute & public datasets</li>
-              <li>Algorithmic accountability & elections</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <div>
-              <span class="card-tag">Climate Finance</span>
-              <h3>Green Transition & Global South Funding</h3>
-              <p>Closing the adaptation and mitigation finance gap requires reforming multilateral development banks, concessional lending, and carbon market rules.</p>
-            </div>
-            <ul class="card-points">
-              <li>Loss & Damage operationalization</li>
-              <li>Just energy transition partnerships</li>
-              <li>Green taxonomy & debt sustainability</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="pol-sci">
-        <div class="section-header">
-          <div class="section-kicker">Module 02 • Core Discipline</div>
-          <h2 class="section-title">Political Science Foundations</h2>
-          <p class="section-desc">Foundational conceptual tools to evaluate constitutional design, state behavior, and normative ideas.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <div>
-              <span class="card-tag">Comparative & Indian Polity</span>
-              <h3>Federalism & Separation of Powers</h3>
-              <p>Examines vertical power-sharing between union and constituent units alongside horizontal checks across legislature, executive, and judiciary.</p>
-            </div>
-            <ul class="card-points">
-              <li>Cooperative vs. competitive federalism</li>
-              <li>Fiscal transfers & constitutional commissions</li>
-              <li>Judicial review & institutional balance</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <div>
-              <span class="card-tag">International Relations</span>
-              <h3>Core IR Theories</h3>
-              <p>Compares Realism, Liberalism, and Constructivism to explain state survival, institutional cooperation, and identity-driven foreign policy.</p>
-            </div>
-            <ul class="card-points">
-              <li>Balance of power & security dilemma</li>
-              <li>Complex interdependence & regimes</li>
-              <li>Norms, ideas, and strategic culture</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <div>
-              <span class="card-tag">Normative Foundations</span>
-              <h3>Political Theory & State Legitimacy</h3>
-              <p>Explores liberty, equality, justice, rights, and citizenship from classical social contract thinkers to contemporary democratic debates.</p>
-            </div>
-            <ul class="card-points">
-              <li>Distributive justice & welfare state</li>
-              <li>Constitutionalism & rule of law</li>
-              <li>Deliberative & participatory democracy</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="brief-box">
-          <h4>Analytical Framework Note</h4>
-          <p>Every topic on Arth Core pairs institutional theory with current policy developments so students can connect conceptual definitions directly to contemporary case studies.</p>
-        </div>
-      </section>
-    </div>
-
-    <footer>
-      © 2026 Arth Core • Current Burning Issues & Political Science
-    </footer>
-  </main>
-
-  <script>
-    function closeNav() {
-      const sb = document.getElementById('sidebar');
-      if (sb) sb.classList.remove('open');
-    }
-  </script>
-</body>
-    </html>
-    
+  <!-- ===================== 5. ABOUT / MISSION SECTION ===================== -->
+  <section id="about" class="py-16 sm:py-24 bg-navy-900 text-white relative overflow-hidden">
+    <div class="absolute right-0 top-0 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 item
